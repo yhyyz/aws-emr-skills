@@ -28,16 +28,51 @@
 
 ```
 aws-emr-skills/
-├── SKILL.md                          # AI Agent 技能描述（LLM 读取）
+├── SKILL.md                                    # AI Agent 技能描述（LLM 读取）
+├── README.md                                   # 中文说明（本文件）
+├── README_EN.md                                # English README
+├── pyproject.toml                              # 项目元数据
+├── .clawhubignore                              # ClawHub 发布排除规则
 ├── scripts/
-│   ├── config/emr_config.py          # 统一配置管理
-│   ├── client/boto_client.py         # boto3 客户端工厂
-│   ├── on_serverless/                # EMR Serverless（14 个工具）
-│   ├── on_ec2/                       # EMR on EC2（10 个工具）
-│   └── on_eks/                       # EMR on EKS（8 个工具）
-├── references/                       # LLM 参考文档（6 份操作指南）
-├── examples/                         # 示例脚本
-└── tests/                            # 单元测试（49 个）
+│   ├── config/
+│   │   └── emr_config.py                       # 统一配置管理（3 种模式）
+│   ├── client/
+│   │   └── boto_client.py                      # boto3 客户端工厂
+│   ├── on_serverless/
+│   │   ├── emr_serverless_cli.py               # @tool 函数入口（14 个）
+│   │   ├── applications.py                     # 应用管理
+│   │   └── jobs.py                             # 作业管理
+│   ├── on_ec2/
+│   │   ├── emr_on_ec2_cli.py                   # @tool 函数入口（10 个）
+│   │   ├── clusters.py                         # 集群管理
+│   │   └── steps.py                            # Step 管理
+│   └── on_eks/
+│       ├── emr_on_eks_cli.py                   # @tool 函数入口（8 个）
+│       ├── virtual_clusters.py                 # 虚拟集群管理
+│       └── job_runs.py                         # 作业管理
+├── references/
+│   ├── emr_serverless/
+│   │   ├── application_guide.md                # 应用生命周期指南
+│   │   └── job_guide.md                        # 作业提交与日志指南
+│   ├── emr_on_ec2/
+│   │   ├── cluster_guide.md                    # 集群管理指南
+│   │   └── step_guide.md                       # Step 提交与日志指南
+│   └── emr_on_eks/
+│       ├── virtual_cluster_guide.md            # 虚拟集群管理指南
+│       └── job_run_guide.md                    # 作业提交与日志指南
+├── examples/                                   # 示例脚本（Serverless）
+│   ├── sql_job.py
+│   ├── pyspark_job.py
+│   ├── jar_job.py
+│   ├── hive_job.py
+│   └── manage_demo.py
+└── tests/                                      # 单元测试（49 个）
+    ├── test_applications.py                    # Serverless 应用测试
+    ├── test_jobs.py / test_jobs_*.py           # Serverless 作业测试
+    ├── test_ec2_clusters.py                    # EC2 集群测试
+    ├── test_ec2_steps.py                       # EC2 Step 测试
+    ├── test_eks_virtual_clusters.py            # EKS 虚拟集群测试
+    └── test_eks_job_runs.py                    # EKS 作业测试
 ```
 
 ## 安装方式

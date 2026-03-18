@@ -28,16 +28,51 @@ Additional features:
 
 ```
 aws-emr-skills/
-├── SKILL.md                          # AI agent skill descriptor (LLM-facing)
+├── SKILL.md                                    # AI agent skill descriptor (LLM-facing)
+├── README.md                                   # 中文说明
+├── README_EN.md                                # English README (this file)
+├── pyproject.toml                              # Project metadata
+├── .clawhubignore                              # ClawHub publish exclusions
 ├── scripts/
-│   ├── config/emr_config.py          # Unified configuration management
-│   ├── client/boto_client.py         # boto3 client factory
-│   ├── on_serverless/                # EMR Serverless (14 tools)
-│   ├── on_ec2/                       # EMR on EC2 (10 tools)
-│   └── on_eks/                       # EMR on EKS (8 tools)
-├── references/                       # LLM reference guides (6 operation guides)
-├── examples/                         # Example scripts
-└── tests/                            # Unit tests (49 tests)
+│   ├── config/
+│   │   └── emr_config.py                       # Unified config (all 3 modes)
+│   ├── client/
+│   │   └── boto_client.py                      # boto3 client factory
+│   ├── on_serverless/
+│   │   ├── emr_serverless_cli.py               # @tool entry point (14 tools)
+│   │   ├── applications.py                     # Application management
+│   │   └── jobs.py                             # Job management
+│   ├── on_ec2/
+│   │   ├── emr_on_ec2_cli.py                   # @tool entry point (10 tools)
+│   │   ├── clusters.py                         # Cluster management
+│   │   └── steps.py                            # Step management
+│   └── on_eks/
+│       ├── emr_on_eks_cli.py                   # @tool entry point (8 tools)
+│       ├── virtual_clusters.py                 # Virtual cluster management
+│       └── job_runs.py                         # Job run management
+├── references/
+│   ├── emr_serverless/
+│   │   ├── application_guide.md                # Application lifecycle guide
+│   │   └── job_guide.md                        # Job submission & logs guide
+│   ├── emr_on_ec2/
+│   │   ├── cluster_guide.md                    # Cluster management guide
+│   │   └── step_guide.md                       # Step submission & logs guide
+│   └── emr_on_eks/
+│       ├── virtual_cluster_guide.md            # Virtual cluster management guide
+│       └── job_run_guide.md                    # Job submission & logs guide
+├── examples/                                   # Example scripts (Serverless)
+│   ├── sql_job.py
+│   ├── pyspark_job.py
+│   ├── jar_job.py
+│   ├── hive_job.py
+│   └── manage_demo.py
+└── tests/                                      # Unit tests (49 tests)
+    ├── test_applications.py                    # Serverless application tests
+    ├── test_jobs.py / test_jobs_*.py           # Serverless job tests
+    ├── test_ec2_clusters.py                    # EC2 cluster tests
+    ├── test_ec2_steps.py                       # EC2 step tests
+    ├── test_eks_virtual_clusters.py            # EKS virtual cluster tests
+    └── test_eks_job_runs.py                    # EKS job run tests
 ```
 
 ## Installation
