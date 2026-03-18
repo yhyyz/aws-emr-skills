@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from skill_core.applications import EMRApplicationManager
+from scripts.on_serverless.applications import EMRApplicationManager
 
 
 def test_list_applications(mock_config, mock_boto3_clients):

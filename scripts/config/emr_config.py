@@ -1,21 +1,30 @@
 from __future__ import annotations
 
-"""EMR Skill configuration management.
+"""Unified EMR Skill configuration management.
 
-This module provides unified configuration loading for AWS EMR Serverless access, supporting:
+This module provides unified configuration loading for all three AWS EMR deployment modes:
 
-- Reading from environment variables for Region, Application ID, Execution Role ARN, S3 Log URI;
+- **EMR Serverless**: Region, Application ID, Execution Role ARN, S3 Log URI;
+- **EMR on EC2**: Region, Cluster ID;
+- **EMR on EKS**: Region, Virtual Cluster ID, EKS Execution Role ARN.
+
+Supports:
+
+- Reading from environment variables;
 - Optional loading from a simple local config file (KEY=VALUE format);
-- Provides default job name prefix for convenience;
+- Default job name prefix for convenience;
 - Clear error messages when configuration is incomplete, without exposing sensitive credentials.
 
-Environment variable conventions (using `EMR_SERVERLESS_*` and `AWS_*` prefixes):
+Environment variable conventions:
 
 - ``AWS_REGION``: AWS region, defaults to ``us-east-1``;
 - ``EMR_SERVERLESS_APP_ID``: EMR Serverless application ID (optional, needed for job submission);
-- ``EMR_SERVERLESS_EXEC_ROLE_ARN``: IAM execution role ARN for job runs (optional, needed for job submission);
-- ``EMR_SERVERLESS_S3_LOG_URI``: S3 URI for log output (optional), e.g., ``s3://emr-serverless-log/logs/``;
+- ``EMR_SERVERLESS_EXEC_ROLE_ARN``: IAM execution role ARN for Serverless job runs;
+- ``EMR_SERVERLESS_S3_LOG_URI``: S3 URI for log output, e.g., ``s3://emr-serverless-log/logs/``;
 - ``EMR_SERVERLESS_JOB_PREFIX``: Default job name prefix, defaults to ``emr-skill``;
+- ``EMR_CLUSTER_ID``: EMR on EC2 cluster ID;
+- ``EMR_EKS_VIRTUAL_CLUSTER_ID``: EMR on EKS virtual cluster ID;
+- ``EMR_EKS_EXEC_ROLE_ARN``: IAM execution role ARN for EKS job runs;
 - ``EMR_SKILL_CONFIG`` or ``EMR_SKILLS_CONFIG``: Optional config file path,
   file format is ``KEY=VALUE``, using the same key names as environment variables.
 
@@ -25,7 +34,7 @@ AWS config files, IAM roles, etc.). No explicit access_key/secret_key fields are
 
 import os
 from dataclasses import dataclass
-from typing import Dict, Optional, Iterable
+from typing import Dict, Iterable, Optional
 
 
 class EMRSkillConfigError(Exception):
@@ -34,14 +43,19 @@ class EMRSkillConfigError(Exception):
 
 @dataclass
 class EMRSkillConfig:
-    """Minimal configuration set required for EMR Skill operations.
+    """Unified configuration set for all EMR Skill deployment modes.
+
+    All fields are optional at config load time and validated at point of use.
 
     Attributes:
         region: AWS region, e.g., ``us-east-1``.
-        application_id: EMR Serverless application ID (optional at config load time, validated at point of use).
-        execution_role_arn: IAM execution role ARN for job runs (optional at config load time, validated at point of use).
+        application_id: EMR Serverless application ID (optional).
+        execution_role_arn: IAM execution role ARN for Serverless job runs (optional).
         s3_log_uri: S3 URI for log output (optional), e.g., ``s3://emr-serverless-log/logs/``.
         default_job_name_prefix: Default job name prefix, defaults to ``emr-skill``.
+        cluster_id: EMR on EC2 cluster ID (optional).
+        virtual_cluster_id: EMR on EKS virtual cluster ID (optional).
+        eks_execution_role_arn: IAM execution role ARN for EKS job runs (optional).
     """
 
     region: str
@@ -49,6 +63,11 @@ class EMRSkillConfig:
     execution_role_arn: Optional[str] = None
     s3_log_uri: Optional[str] = None
     default_job_name_prefix: str = "emr-skill"
+    # On EC2
+    cluster_id: Optional[str] = None
+    # On EKS
+    virtual_cluster_id: Optional[str] = None
+    eks_execution_role_arn: Optional[str] = None
 
 
 def _load_simple_kv_file(path: str) -> Dict[str, str]:
@@ -109,8 +128,8 @@ def load_emr_skill_config(config_file: Optional[str] = None) -> EMRSkillConfig:
     Priority: environment variable > config file > built-in default value.
 
     All configuration fields are optional at load time. Fields like
-    ``EMR_SERVERLESS_APP_ID`` and ``EMR_SERVERLESS_EXEC_ROLE_ARN`` are validated
-    at point of use (e.g., when submitting a job run) rather than at config load time.
+    ``EMR_SERVERLESS_APP_ID``, ``EMR_CLUSTER_ID``, and ``EMR_EKS_VIRTUAL_CLUSTER_ID``
+    are validated at point of use rather than at config load time.
 
     Args:
         config_file: Optional config file path (KEY=VALUE format). If not explicitly provided,
@@ -137,10 +156,20 @@ def load_emr_skill_config(config_file: Optional[str] = None) -> EMRSkillConfig:
         or "emr-skill"
     )
 
+    # On EC2
+    cluster_id = _get_with_fallback("EMR_CLUSTER_ID", file_cfg)
+
+    # On EKS
+    virtual_cluster_id = _get_with_fallback("EMR_EKS_VIRTUAL_CLUSTER_ID", file_cfg)
+    eks_execution_role_arn = _get_with_fallback("EMR_EKS_EXEC_ROLE_ARN", file_cfg)
+
     return EMRSkillConfig(
         region=region,
         application_id=application_id,
         execution_role_arn=execution_role_arn,
         s3_log_uri=s3_log_uri,
         default_job_name_prefix=job_prefix,
+        cluster_id=cluster_id,
+        virtual_cluster_id=virtual_cluster_id,
+        eks_execution_role_arn=eks_execution_role_arn,
     )

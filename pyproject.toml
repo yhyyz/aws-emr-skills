@@ -1,7 +1,7 @@
 [project]
-name = "aws-emr-serverless-skill"
-version = "0.1.0"
-description = "AWS EMR Serverless skill for OpenCode"
+name = "aws-emr-skills"
+version = "0.2.0"
+description = "AWS EMR skill for OpenCode — supports EMR Serverless, EMR on EC2, and EMR on EKS"
 requires-python = ">=3.8"
 dependencies = [
     "boto3>=1.26.0",

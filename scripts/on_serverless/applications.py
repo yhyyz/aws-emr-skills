@@ -15,10 +15,10 @@ from __future__ import annotations
 import logging
 from typing import Any, Dict, List, Optional
 
-import boto3
 from botocore.exceptions import ClientError
 
-from config.emr_config import EMRSkillConfig, load_emr_skill_config
+from scripts.client.boto_client import get_emr_serverless_client
+from scripts.config.emr_config import EMRSkillConfig, load_emr_skill_config
 
 logger = logging.getLogger(__name__)
 
@@ -65,7 +65,7 @@ class EMRApplicationManager:
     """
 
     def __init__(self, config: EMRSkillConfig) -> None:
-        self._client = boto3.client("emr-serverless", region_name=config.region)
+        self._client = get_emr_serverless_client(region=config.region)
         self._config = config
 
     @classmethod

@@ -1,5 +1,6 @@
 # Exclude from ClawHub publish
 tests/
+examples/
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -11,3 +12,4 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+pyproject.toml

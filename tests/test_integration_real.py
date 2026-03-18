@@ -28,7 +28,7 @@ requires_aws = pytest.mark.skipif(
 @requires_aws
 def test_list_applications():
     """Verify list_applications returns a non-empty list with expected keys."""
-    from emr_skill import list_applications
+    from scripts.on_serverless.emr_serverless_cli import list_applications
 
     apps = list_applications()
     assert isinstance(apps, list)
@@ -41,9 +41,10 @@ def test_list_applications():
 @requires_aws
 def test_get_application():
     """Verify get_application returns details for the configured app."""
-    from emr_skill import get_application
+    from scripts.on_serverless.emr_serverless_cli import get_application
 
     app_id = os.getenv("EMR_SERVERLESS_APP_ID")
+    assert app_id, "EMR_SERVERLESS_APP_ID must be set"
     app = get_application(app_id)
     assert isinstance(app, dict)
     assert "state" in app
@@ -54,7 +55,10 @@ def test_get_application():
 @requires_aws
 def test_submit_spark_sql_and_get_logs():
     """Submit a simple SQL query, wait for SUCCESS, then retrieve driver logs."""
-    from emr_skill import get_driver_log, submit_spark_sql
+    from scripts.on_serverless.emr_serverless_cli import (
+        get_driver_log,
+        submit_spark_sql,
+    )
 
     result = submit_spark_sql(
         sql="SELECT 1 AS test_col",

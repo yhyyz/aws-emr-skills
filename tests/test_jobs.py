@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from skill_core.jobs import EMRServerlessJobManager
+from scripts.on_serverless.jobs import EMRServerlessJobManager
 
 
 def test_submit_spark_sql_sync(mock_config, mock_boto3_clients, mock_emr_client):

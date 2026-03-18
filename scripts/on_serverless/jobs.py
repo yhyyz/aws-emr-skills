@@ -25,10 +25,10 @@ import time
 import uuid
 from typing import Any, Dict, List, Optional, Tuple
 
-import boto3
 from botocore.exceptions import ClientError
 
-from config.emr_config import EMRSkillConfig, load_emr_skill_config
+from scripts.client.boto_client import get_emr_serverless_client, get_s3_client
+from scripts.config.emr_config import EMRSkillConfig, load_emr_skill_config
 
 logger = logging.getLogger(__name__)
 
@@ -86,7 +86,7 @@ class EMRServerlessJobManager:
 
     Typical usage::
 
-        from skill_core.jobs import EMRServerlessJobManager
+        from scripts.on_serverless.jobs import EMRServerlessJobManager
 
         mgr = EMRServerlessJobManager.from_env()
         result = mgr.submit_spark_sql("SELECT 1 AS test_col")
@@ -117,8 +117,8 @@ spark.stop()
 """
 
     def __init__(self, config: EMRSkillConfig) -> None:
-        self._emr_client = boto3.client("emr-serverless", region_name=config.region)
-        self._s3_client = boto3.client("s3", region_name=config.region)
+        self._emr_client = get_emr_serverless_client(region=config.region)
+        self._s3_client = get_s3_client(region=config.region)
         self._config = config
 
     @classmethod

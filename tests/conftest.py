@@ -14,7 +14,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 from botocore.exceptions import ClientError
 
-from config.emr_config import EMRSkillConfig
+from scripts.config.emr_config import EMRSkillConfig
 
 
 # ---------------------------------------------------------------------------
@@ -234,6 +234,10 @@ def mock_boto3_clients(
     def _client_factory(service_name: str, **kwargs):  # type: ignore[no-untyped-def]
         if service_name == "emr-serverless":
             return mock_emr_client
+        if service_name == "emr":
+            return mock_emr_client
+        if service_name == "emr-containers":
+            return mock_emr_client
         if service_name == "s3":
             return mock_s3_client
         raise ValueError(f"Unexpected boto3 service in test: {service_name}")
@@ -251,7 +255,7 @@ def mock_boto3_clients(
 def mock_load_config(mock_config: EMRSkillConfig):
     """Patch ``load_emr_skill_config`` so ``emr_skill.py`` helpers get ``mock_config``."""
     with patch(
-        "config.emr_config.load_emr_skill_config",
+        "scripts.config.emr_config.load_emr_skill_config",
         return_value=mock_config,
     ):
         yield mock_config

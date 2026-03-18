@@ -12,16 +12,20 @@ Exposes 14 ``@tool``-decorated functions for agent integration, covering:
 - Results: ``get_job_result``;
 - Logs: ``get_driver_log``, ``get_stderr_log``.
 
-All functions delegate to :class:`~skill_core.applications.EMRApplicationManager`
-and :class:`~skill_core.jobs.EMRServerlessJobManager`. Configuration is loaded
-from environment variables via :func:`~config.emr_config.load_emr_skill_config`.
+All functions delegate to :class:`~scripts.on_serverless.applications.EMRApplicationManager`
+and :class:`~scripts.on_serverless.jobs.EMRServerlessJobManager`. Configuration is loaded
+from environment variables via :func:`~scripts.config.emr_config.load_emr_skill_config`.
 """
 
 from typing import Any, Dict, List, Optional, Tuple
 
-from config.emr_config import EMRSkillConfig, EMRSkillConfigError, load_emr_skill_config
-from skill_core.applications import EMRApplicationManager
-from skill_core.jobs import EMRServerlessJobManager
+from scripts.config.emr_config import (
+    EMRSkillConfig,
+    EMRSkillConfigError,
+    load_emr_skill_config,
+)
+from scripts.on_serverless.applications import EMRApplicationManager
+from scripts.on_serverless.jobs import EMRServerlessJobManager
 
 
 def tool(func):  # type: ignore[override]

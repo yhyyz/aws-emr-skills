@@ -24,7 +24,7 @@ import sys
 # Add parent directory to path for imports
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from emr_skill import submit_hive_query, get_job_run
+from scripts.on_serverless.emr_serverless_cli import submit_hive_query, get_job_run
 
 
 def main():
