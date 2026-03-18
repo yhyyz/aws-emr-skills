@@ -1,0 +1,13 @@
+# Exclude from ClawHub publish
+tests/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.sisyphus/
+.git/
+.gitignore
+.clawhub/
+*.egg-info/
+build/
+dist/
