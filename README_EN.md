@@ -4,7 +4,7 @@ English | [中文](README.md)
 
 An AI agent skill for managing AWS EMR across three deployment modes: **EMR Serverless**, **EMR on EC2**, and **EMR on EKS**.
 
-This is not a standalone CLI tool. It is a skill designed for AI agent platforms like [OpenCode](https://github.com/opencode-ai/opencode), Claude Code, and [ClawHub.ai](https://clawhub.ai), enabling AI assistants to manage EMR clusters, submit Spark/Hive jobs, and retrieve logs through natural language.
+This is not a standalone CLI tool. It is a skill designed for AI agent platforms like [OpenCode](https://github.com/opencode-ai/opencode), [Claude Code](https://code.claude.com), [OpenClaw](https://openclaw.ai), [Cursor](https://cursor.com), and [40+ more](https://github.com/vercel-labs/skills#supported-agents), enabling AI assistants to manage EMR clusters, submit Spark/Hive jobs, and retrieve logs through natural language.
 
 > **SKILL.md** is the LLM-facing skill descriptor. This README is for humans.
 
@@ -77,23 +77,45 @@ aws-emr-skills/
 
 ## Installation
 
-### Option 1: Install via ClawHub (Recommended)
+### Option 1: Install via npx skills (Recommended)
 
-[ClawHub](https://clawhub.ai) is a package registry for AI agent skills. Install with one command:
+[skills](https://github.com/vercel-labs/skills) is the open agent skills installer supporting [40+ AI agent platforms](https://github.com/vercel-labs/skills#supported-agents) (OpenCode, Claude Code, OpenClaw, Cursor, Codex, etc.):
+
+```bash
+npx skills add yhyyz/aws-emr-skills
+```
+
+Target specific agent platforms:
+
+```bash
+# Install to Claude Code
+npx skills add yhyyz/aws-emr-skills -a claude-code
+
+# Install to OpenClaw
+npx skills add yhyyz/aws-emr-skills -a openclaw
+
+# Install to OpenCode
+npx skills add yhyyz/aws-emr-skills -a opencode
+
+# Install to all detected agents
+npx skills add yhyyz/aws-emr-skills --all
+```
+
+### Option 2: Install via ClawHub
+
+[ClawHub](https://clawhub.ai) is the skill registry for OpenClaw:
 
 ```bash
 npx clawhub@latest install aws-emr-skills
 ```
 
-The skill will be automatically placed in `~/.claude/skills/aws-emr-skills/`.
-
-### Option 2: Manual install via Git
+### Option 3: Manual install via Git
 
 ```bash
 # Clone the repository
 git clone https://github.com/yhyyz/aws-emr-skills.git
 
-# Symlink into the skills directory
+# Symlink into the skills directory (Claude Code example)
 ln -s "$(pwd)/aws-emr-skills" ~/.claude/skills/aws-emr-skills
 ```
 

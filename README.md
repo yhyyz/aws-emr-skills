@@ -4,7 +4,7 @@
 
 面向 AI 编程助手的 AWS EMR 技能插件，支持 **EMR Serverless**、**EMR on EC2** 和 **EMR on EKS** 三种部署模式。
 
-这不是一个独立的 CLI 工具。它是为 [OpenCode](https://github.com/opencode-ai/opencode)、Claude Code、[ClawHub.ai](https://clawhub.ai) 等 AI Agent 平台设计的技能（Skill），让 AI 助手能够通过自然语言帮你管理 EMR 集群、提交 Spark/Hive 作业、查看日志。
+这不是一个独立的 CLI 工具。它是为 [OpenCode](https://github.com/opencode-ai/opencode)、[Claude Code](https://code.claude.com)、[OpenClaw](https://openclaw.ai)、[Cursor](https://cursor.com) 等 AI Agent 平台设计的技能（Skill），让 AI 助手能够通过自然语言帮你管理 EMR 集群、提交 Spark/Hive 作业、查看日志。支持 [40+ AI Agent 平台](https://github.com/vercel-labs/skills#supported-agents)。
 
 > **SKILL.md** 是给 AI 读的技能描述文件，本 README 是给人读的。
 
@@ -77,23 +77,45 @@ aws-emr-skills/
 
 ## 安装方式
 
-### 方式一：通过 ClawHub 安装（推荐）
+### 方式一：通过 npx skills 安装（推荐）
 
-[ClawHub](https://clawhub.ai) 是 AI Agent 技能的包管理平台，一条命令即可安装：
+[skills](https://github.com/vercel-labs/skills) 是开放的 Agent Skills 安装工具，支持 [40+ AI Agent 平台](https://github.com/vercel-labs/skills#supported-agents)（OpenCode、Claude Code、OpenClaw、Cursor、Codex 等），一条命令即可安装：
+
+```bash
+npx skills add yhyyz/aws-emr-skills
+```
+
+可指定目标 Agent 平台：
+
+```bash
+# 安装到 Claude Code
+npx skills add yhyyz/aws-emr-skills -a claude-code
+
+# 安装到 OpenClaw
+npx skills add yhyyz/aws-emr-skills -a openclaw
+
+# 安装到 OpenCode
+npx skills add yhyyz/aws-emr-skills -a opencode
+
+# 安装到所有已检测到的 Agent
+npx skills add yhyyz/aws-emr-skills --all
+```
+
+### 方式二：通过 ClawHub 安装
+
+[ClawHub](https://clawhub.ai) 是 OpenClaw 的技能包管理平台：
 
 ```bash
 npx clawhub@latest install aws-emr-skills
 ```
 
-安装后技能会自动放入 `~/.claude/skills/aws-emr-skills/` 目录。
-
-### 方式二：通过 Git 手动安装
+### 方式三：通过 Git 手动安装
 
 ```bash
 # 克隆仓库
 git clone https://github.com/yhyyz/aws-emr-skills.git
 
-# 创建软链接到 skills 目录
+# 创建软链接到 skills 目录（以 Claude Code 为例）
 ln -s "$(pwd)/aws-emr-skills" ~/.claude/skills/aws-emr-skills
 ```
 
